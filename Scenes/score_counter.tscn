@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://p0ndxshyipng"]
+
+[ext_resource type="Script" uid="uid://cuq7hbls8nu7c" path="res://Scripts/score_counter.gd" id="1_4od0q"]
+
+[node name="ScoreCounter" type="Node"]
+script = ExtResource("1_4od0q")

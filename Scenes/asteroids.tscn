@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://dnmn0iab5r1ov"]
+
+[ext_resource type="Script" uid="uid://drgfkroa1gwpa" path="res://Scripts/asteroids.gd" id="1_kf5x0"]
+[ext_resource type="Resource" uid="uid://d2bwp7ik5m1vo" path="res://Resources/asteroid_type2.tres" id="2_csde0"]
+[ext_resource type="Script" uid="uid://dp2n6xw7klmmu" path="res://Scripts/other_side_spawning.gd" id="2_tcfeu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bbbij"]
+radius = 15.4052
+
+[sub_resource type="Curve" id="Curve_yekvl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="asteroids" type="Area2D"]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_kf5x0")
+config = ExtResource("2_csde0")
+
+[node name="body" type="Line2D" parent="."]
+position = Vector2(-4.76837e-07, 1.90735e-06)
+points = PackedVector2Array(-7, -13, 6.6, -13, 14.2, -5, 14.4, 2.8, 7.4, 13, 1.6, 14.8, 1.8, 4.4, -2.8, 14.8, -11.8, 9, -4.2, 3.2, -14.8, -0.800002)
+closed = true
+width = 1.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="OtherSideSpawning" type="Node" parent="."]
+script = ExtResource("2_tcfeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.8147e-06, 0)
+shape = SubResource("CircleShape2D_bbbij")
+
+[node name="Explosion" type="CPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 5
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+angle_max = 180.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_yekvl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="Explosion" to="." method="_on_explosion_finished"]

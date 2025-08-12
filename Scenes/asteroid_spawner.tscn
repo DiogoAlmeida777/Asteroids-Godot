@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://tkor42ricncu"]
+
+[ext_resource type="Script" uid="uid://djxffbnil8n00" path="res://Scripts/asteroid_spawner.gd" id="1_i8daa"]
+[ext_resource type="PackedScene" uid="uid://dnmn0iab5r1ov" path="res://Scenes/asteroids.tscn" id="2_73ld7"]
+
+[node name="AsteroidSpawner" type="Node2D"]
+script = ExtResource("1_i8daa")
+asteroid = ExtResource("2_73ld7")

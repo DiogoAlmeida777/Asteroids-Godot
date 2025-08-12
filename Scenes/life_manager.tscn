@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://xdh0dh1jykwi"]
+
+[ext_resource type="Script" uid="uid://bvo3a7ips5t5l" path="res://Scripts/life_manager.gd" id="1_g0ov6"]
+
+[node name="LifeManager" type="Node"]
+script = ExtResource("1_g0ov6")

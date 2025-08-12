@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwrxsi2u2jgj0"]
+
+[ext_resource type="Script" uid="uid://d37o76txxols2" path="res://Scripts/bullets.gd" id="1_i0hpx"]
+[ext_resource type="Script" uid="uid://dp2n6xw7klmmu" path="res://Scripts/other_side_spawning.gd" id="2_7ahmc"]
+
+[node name="bullets" type="Area2D"]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_i0hpx")
+
+[node name="Circle" type="Polygon2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+
+[node name="OtherSideSpawning" type="Node" parent="."]
+script = ExtResource("2_7ahmc")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,36 @@
+[gd_scene load_steps=10 format=3 uid="uid://dopcfxaauks2b"]
+
+[ext_resource type="PackedScene" uid="uid://bdlso1bc25upt" path="res://Scenes/player.tscn" id="1_fh1ww"]
+[ext_resource type="Script" uid="uid://drkbmdc8opurx" path="res://Scripts/main.gd" id="1_v1428"]
+[ext_resource type="PackedScene" uid="uid://dwrxsi2u2jgj0" path="res://Scenes/bullets.tscn" id="2_wauho"]
+[ext_resource type="PackedScene" uid="uid://tkor42ricncu" path="res://Scenes/asteroid_spawner.tscn" id="4_6h0wh"]
+[ext_resource type="PackedScene" uid="uid://cjyjyl18o6ea1" path="res://Scenes/sound_player.tscn" id="5_uacic"]
+[ext_resource type="Script" uid="uid://bvo3a7ips5t5l" path="res://Scripts/life_manager.gd" id="6_feokw"]
+[ext_resource type="Script" uid="uid://cuq7hbls8nu7c" path="res://Scripts/score_counter.gd" id="7_81a85"]
+[ext_resource type="PackedScene" uid="uid://cgjg84sya5kqc" path="res://Scenes/ui.tscn" id="8_xkc01"]
+[ext_resource type="PackedScene" uid="uid://bjrdgyjlbq1l7" path="res://Scenes/saucer_spawner.tscn" id="9_jvqts"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_v1428")
+bullet = ExtResource("2_wauho")
+player = ExtResource("1_fh1ww")
+
+[node name="AsteroidSpawner" parent="." instance=ExtResource("4_6h0wh")]
+
+[node name="SoundPlayer" parent="." instance=ExtResource("5_uacic")]
+
+[node name="LifeManager" type="Node" parent="."]
+script = ExtResource("6_feokw")
+
+[node name="ScoreCounter" type="Node" parent="."]
+script = ExtResource("7_81a85")
+
+[node name="UI" parent="." instance=ExtResource("8_xkc01")]
+
+[node name="SaucerSpawner" parent="." instance=ExtResource("9_jvqts")]
+
+[node name="GameOverTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="GameOverTimer" to="." method="_on_game_over_timer_timeout"]

@@ -1,0 +1,89 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkyj2tnxa2psf"]
+
+[ext_resource type="FontFile" uid="uid://dultg1jh2nmxj" path="res://Assets/fonts/Vectorb.ttf" id="1_fpdsl"]
+[ext_resource type="Script" uid="uid://d1eqrts2m4igf" path="res://Scripts/start_screen.gd" id="1_ux373"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3luy2"]
+
+[node name="StartScreen" type="CanvasLayer"]
+script = ExtResource("1_ux373")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("1_fpdsl")
+theme_override_font_sizes/font_size = 90
+text = "ASTEROIDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="PlayGame" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_colors/font_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_fpdsl")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3luy2")
+action_mode = 0
+text = "PLAY GAME"
+flat = true
+
+[node name="HighScore" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_colors/font_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_fpdsl")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3luy2")
+action_mode = 0
+text = "HI - SCORE"
+flat = true
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_colors/font_color = Color(0.303233, 0.303233, 0.303233, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_fpdsl")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3luy2")
+action_mode = 0
+text = "QUIT"
+flat = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PlayGame" to="." method="_on_play_game_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HighScore" to="." method="_on_high_score_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

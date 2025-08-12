@@ -1,0 +1,191 @@
+[gd_scene load_steps=12 format=3 uid="uid://bdlso1bc25upt"]
+
+[ext_resource type="Script" uid="uid://3qb5c6rwxone" path="res://Scripts/player.gd" id="1_lohpd"]
+[ext_resource type="Script" uid="uid://dp2n6xw7klmmu" path="res://Scripts/other_side_spawning.gd" id="2_xobb8"]
+[ext_resource type="AudioStream" uid="uid://d1r1xjnkcemlh" path="res://Assets/sounds/fire.wav" id="3_uano2"]
+[ext_resource type="AudioStream" uid="uid://f3yelt3a8bpp" path="res://Assets/sounds/thrust.wav" id="4_78g71"]
+
+[sub_resource type="Animation" id="Animation_m5m3e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Trail:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerBody:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_dv85y"]
+resource_name = "hyperspace"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerBody:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_twwra"]
+resource_name = "moving"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Trail:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mcbob"]
+_data = {
+&"RESET": SubResource("Animation_m5m3e"),
+&"hyperspace": SubResource("Animation_dv85y"),
+&"moving": SubResource("Animation_twwra")
+}
+
+[sub_resource type="Animation" id="Animation_pgxc5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerBody:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_noawl"]
+resource_name = "invulnerable"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerBody:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dmeq3"]
+_data = {
+&"RESET": SubResource("Animation_pgxc5"),
+&"invulnerable": SubResource("Animation_noawl")
+}
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(2, 2)
+collision_mask = 14
+script = ExtResource("1_lohpd")
+
+[node name="PlayerBody" type="Node2D" parent="."]
+position = Vector2(0.1, 7.395)
+
+[node name="Line1" type="Line2D" parent="PlayerBody"]
+position = Vector2(0, -5.5)
+points = PackedVector2Array(-0.1, -15.15, 8, 8.5)
+closed = true
+width = 1.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2" type="Line2D" parent="PlayerBody"]
+position = Vector2(0, -5.66667)
+points = PackedVector2Array(-0.1, -14.9833, -8, 8.66667)
+width = 1.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line3" type="Line2D" parent="PlayerBody"]
+position = Vector2(-4, 11)
+points = PackedVector2Array(-2, -12, 10, -12)
+width = 1.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0.1, 2.395)
+polygon = PackedVector2Array(-0.1, -16.15, -8.5, 8, 8.5, 8)
+
+[node name="ShootingPosition" type="Marker2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="OtherSideSpawning" type="Node" parent="."]
+script = ExtResource("2_xobb8")
+
+[node name="cooldown" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="invulnerabilityTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="Trail" type="Line2D" parent="."]
+visible = false
+position = Vector2(11.5, -6.5)
+points = PackedVector2Array(-7.5, 13, -11.5, 20.5, -15.5, 13)
+width = 1.0
+joint_mode = 2
+
+[node name="MovementAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_mcbob")
+}
+
+[node name="deathTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="FiringSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_uano2")
+
+[node name="ThrustSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_78g71")
+
+[node name="InvulnerabilityAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dmeq3")
+}
+
+[connection signal="timeout" from="invulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]
+[connection signal="timeout" from="deathTimer" to="." method="_on_death_timer_timeout"]

@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwuu2odjo800g"]
+
+[ext_resource type="Script" uid="uid://dpfsabnrb0hbt" path="res://Scripts/saucer.gd" id="1_iuo8u"]
+[ext_resource type="Script" uid="uid://dp2n6xw7klmmu" path="res://Scripts/other_side_spawning.gd" id="2_726jm"]
+[ext_resource type="AudioStream" uid="uid://d1r1xjnkcemlh" path="res://Assets/sounds/fire.wav" id="3_kd4ai"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_apqa1"]
+radius = 12.0
+height = 40.0
+
+[sub_resource type="Curve" id="Curve_7ybq6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lyacc"]
+radius = 20.0
+
+[node name="Saucer" type="Area2D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_iuo8u")
+
+[node name="body" type="Line2D" parent="."]
+points = PackedVector2Array(-20, 0, -8, 8, 8, 8, 20, 0, 8, -8, 4, -14, -4, -14, -8, -8, -20, 0, 20, 0, 8, -8, -8, -8)
+width = 1.0
+joint_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_apqa1")
+
+[node name="SaucerSound" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+
+[node name="cooldown" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="FiringSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_kd4ai")
+
+[node name="OtherSideSpawning" type="Node" parent="."]
+script = ExtResource("2_726jm")
+
+[node name="Explosion" type="CPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 5
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 100.0
+angle_max = 180.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_7ybq6")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="."]
+shape = SubResource("CircleShape2D_lyacc")
+target_position = Vector2(191, 0)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="change_direction_timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="finished" from="Explosion" to="." method="_on_explosion_finished"]
+[connection signal="timeout" from="change_direction_timer" to="." method="_on_change_direction_timer_timeout"]

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AsteroidsConfig" load_steps=2 format=3 uid="uid://cjjdjq0t4vd7d"]
+
+[ext_resource type="Script" uid="uid://dbejhryk8dosq" path="res://Resources/asteroid_config.gd" id="1_m1fv6"]
+
+[resource]
+script = ExtResource("1_m1fv6")
+points = PackedVector2Array(-4.8, -14.4, 4.76837e-07, -10.2, 7.4, -13.2, 13.2, -7.2, 8.8, -3.8, 15.2, -1.90735e-06, 9.8, 11.4, -0.999999, 9.6, -5.2, 14.2, -13.6, 7, -10, -1.90735e-06, -12.8, -8.2)
